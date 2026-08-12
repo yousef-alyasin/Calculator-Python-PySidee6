@@ -1,0 +1,73 @@
+QWidget {
+    background-color: #F3F4F6;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+QLineEdit {
+    font-size: 32px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #1F2937;
+}
+
+QPushButton {
+    font-size: 16px;
+    font-weight: 500;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #374151;
+}
+
+QPushButton:hover {
+    background-color: #F9FAFB;
+    border-color: #D1D5DB;
+}
+
+QPushButton:pressed {
+    background-color: #F3F4F6;
+}
+
+QPushButton[text="="] {
+    font-size: 20px;
+    font-weight: bold;
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: none;
+}
+
+QPushButton[text="="]:hover {
+    background-color: #1D4ED8;
+}
+
+QPushButton[text="="]:pressed {
+    background-color: #1E40AF;
+}
+
+QPushButton[text="+"], 
+QPushButton[text="-"], 
+QPushButton[text="*"], 
+QPushButton[text="/"] {
+    font-size: 20px;
+    font-weight: bold;
+    background-color: #ffa95d;
+    color: #000000;
+    border-color: #ffa95d;
+}
+
+QPushButton[text="+"]:hover, 
+QPushButton[text="-"]:hover, 
+QPushButton[text="*"]:hover, 
+QPushButton[text="/"]:hover {
+    background-color: #ffa95d;
+}
+
+QPushButton[text="+"]:pressed, 
+QPushButton[text="-"]:pressed, 
+QPushButton[text="*"]:pressed, 
+QPushButton[text="/"]:pressed {
+    background-color: #e6954f;
+}
