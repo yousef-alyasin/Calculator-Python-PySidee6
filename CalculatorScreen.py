@@ -1,11 +1,13 @@
 import os
 import sys
+import ctypes  
 from typing import Dict, List
 from PySide6.QtWidgets import (
     QApplication, QWidget, QVBoxLayout, 
     QGridLayout, QLineEdit, QPushButton, QSizePolicy
 )
 from PySide6.QtCore import Qt, QSize
+from PySide6.QtGui import QIcon  
 
 
 class CalculatorScreen(QWidget):
@@ -20,6 +22,11 @@ class CalculatorScreen(QWidget):
     def _setup_ui(self) -> None:
         self.setWindowTitle("Calculator")
         self.setMinimumSize(320, 480)
+
+        # 2. تعيين الأيقونة للشريط العلوي
+        icon_path = os.path.join(os.path.dirname(__file__), "calculator.png") # ضع اسم ملف الأيقونة هنا
+        if os.path.exists(icon_path):
+            self.setWindowIcon(QIcon(icon_path))
 
         self.main_layout = QVBoxLayout(self)
         self.main_layout.setContentsMargins(12, 12, 12, 12)
@@ -72,8 +79,16 @@ class CalculatorScreen(QWidget):
 
 
 if __name__ == "__main__":
+    if sys.platform == "win32":
+        myappid = "mycompany.mycalculator.app.1.0"
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
+
     app = QApplication(sys.argv)
     
+    app_icon_path = os.path.join(os.path.dirname(__file__), "calculator.png")
+    if os.path.exists(app_icon_path):
+        app.setWindowIcon(QIcon(app_icon_path))
+        
     view = CalculatorScreen()
     view.show()
     
